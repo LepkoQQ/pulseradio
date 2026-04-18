@@ -1,0 +1,24 @@
+<icecast>
+    <hostname>radio.local</hostname>
+    <location>Local</location>
+    <admin>admin@radio.local</admin>
+
+    <authentication>
+        <source-password>changeme</source-password>
+        <admin-user>admin</admin-user>
+        <admin-password>changeme</admin-password>
+    </authentication>
+
+    <paths>
+        <webroot>/usr/share/icecast2/web</webroot>
+        <adminroot>/usr/share/icecast2/admin</adminroot>
+        <alias source="/" destination="/status.xsl"/>
+    </paths>
+
+    <logging>
+        <accesslog>-</accesslog>
+        <errorlog>-</errorlog>
+        <playlistlog>-</playlistlog>
+        <loglevel>2</loglevel>
+    </logging>
+</icecast>

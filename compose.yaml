@@ -1,0 +1,14 @@
+services:
+  radio:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data:rw
+      - ./config/supervisord.conf:/app/supervisord.conf:ro
+      - ./config/radio.liq:/app/radio.liq:ro
+      - ./config/icecast.xml:/app/icecast.xml:ro
+      - /run/user/1000/pulse/native:/run/user/1000/pulse/native:ro
+    environment:
+      - XDG_RUNTIME_DIR=/run/user/1000
+      - PULSE_SERVER=unix:/run/user/1000/pulse/native
